@@ -31,3 +31,5 @@ function heart(){const h=document.createElement('span');h.className='h';h.textCo
 $('env').onclick=()=>{$('env').style.display='none';$('card').style.display='block';let i=0;
 const t=setInterval(()=>{$('msg').textContent+=chars[i++];if(i%6==0)heart();if(i>=chars.length){clearInterval(t)}},60)};
 </script></body></html>
+
+

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar-Latn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Resala le Zozo</title>
+<meta name="claude:search" content="An interactive love and apology letter to Zozo. Tap the envelope, the message types itself with floating hearts, with a warm pink and red look.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6d9de;--paper:#fffdfb;--ink:#4a1426;--red:#b3163f;--flap:#d63a5e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a0b16;--paper:#fbeef0;--red:#c92a52;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2a0b16;--paper:#fbeef0;--red:#c92a52;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);font-family:Caveat,cursive;color:var(--ink);display:grid;place-items:center;overflow-x:hidden}
+button{font:700 1.6rem Caveat,cursive;cursor:pointer}
+#env{width:min(80vw,320px);aspect-ratio:3/2;border:0;border-radius:10px;background:var(--red);position:relative;color:#fff;overflow:hidden}
+#env:before{content:"";position:absolute;inset:0 0 40%;background:var(--flap);clip-path:polygon(0 0,100% 0,50% 100%)}
+#env span{position:absolute;bottom:14px;left:0;right:0}
+#card{display:none;background:var(--paper);width:min(86vw,420px);padding:28px 24px;margin:24px 0;border-radius:6px;text-align:center}
+#msg{font-size:1.9rem;line-height:1.4;min-height:11em;margin:0 0 16px}
+.h{position:fixed;bottom:-30px;pointer-events:none;animation:up 4s linear forwards}
+@keyframes up{to{transform:translateY(-110vh);opacity:0}}
+@media(prefers-reduced-motion:reduce){.h{display:none}}
+</style></head><body>
+<button id="env"><span>To Zozo ❤️</span></button>
+<main id="card"><p id="msg" aria-live="polite"></p>
+<a href="https://open.anghami.com/8s3zfmqHi9b" target="_blank" rel="noopener" style="display:inline-block;background:var(--red);color:#fff;border-radius:30px;padding:8px 24px;font-size:1.6rem;text-decoration:none">Ha'ak Alaya 🎶</a></main>
+<script>
+const text="Ana wehyat omi ma andi aghla menk ana bgd bahebk we mahbitsh adek wahshani awi we maknsh asdi 2y aza hatfdali aghla haga 3andi mahma hasl odam ana asef ya aghla el nas we kol el nas bamoot feiky ❤️";
+const $=id=>document.getElementById(id), chars=Array.from(text);
+function heart(){const h=document.createElement('span');h.className='h';h.textContent='❤️';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*22+'px';document.body.append(h);setTimeout(()=>h.remove(),4000)}
+$('env').onclick=()=>{$('env').style.display='none';$('card').style.display='block';let i=0;
+const t=setInterval(()=>{$('msg').textContent+=chars[i++];if(i%6==0)heart();if(i>=chars.length){clearInterval(t)}},60)};
+</script></body></html>
